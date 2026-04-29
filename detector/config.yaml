@@ -1,7 +1,7 @@
 # Slack configuration
-slack:
-  webhook_url: "https://hooks.slack.com/services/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"
-  channel: "#alerts"
+ slack:
+  webhook_url: "YOUR_SLACK_WEBHOOK_URL_HERE"
+  channel: "#alerts" channel: "#alerts"
 
 # Log file to monitor
 log:
