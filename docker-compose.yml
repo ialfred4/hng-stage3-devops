@@ -1,0 +1,50 @@
+version: "3.9"
+
+volumes:
+  HNG-nginx-logs:
+    name: HNG-nginx-logs
+  nextcloud-data:
+
+networks:
+  hng-net:
+    driver: bridge
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: hng-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - HNG-nginx-logs:/var/log/nginx
+    networks:
+      - hng-net
+    depends_on:
+      - nextcloud
+    restart: always
+
+  nextcloud:
+    image: kefaslungu/hng-nextcloud
+    container_name: hng-nextcloud
+    volumes:
+      - nextcloud-data:/var/www/html
+      - HNG-nginx-logs:/var/log/nginx:ro
+    networks:
+      - hng-net
+    restart: always
+    environment:
+      - NEXTCLOUD_TRUSTED_DOMAINS=20.162.125.81
+
+  detector:
+    build:
+      context: ./detector
+      dockerfile: Dockerfile
+    container_name: hng-detector
+    volumes:
+      - HNG-nginx-logs:/var/log/nginx:ro
+    network_mode: host
+    restart: always
+    cap_add:
+      - NET_ADMIN
+    privileged: true

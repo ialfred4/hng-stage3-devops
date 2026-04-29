@@ -1,0 +1,34 @@
+# Slack configuration
+slack:
+  webhook_url: "https://hooks.slack.com/services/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"
+  channel: "#alerts"
+
+# Log file to monitor
+log:
+  path: "/var/log/nginx/hng-access.log"
+
+# Detection thresholds
+detection:
+  window_seconds: 60          # sliding window size
+  baseline_window_minutes: 30 # rolling baseline window
+  baseline_recalc_seconds: 60 # how often to recalculate baseline
+  zscore_threshold: 3.0       # z-score threshold for anomaly
+  rate_multiplier: 5.0        # rate multiplier threshold
+  error_rate_multiplier: 3.0  # error rate multiplier
+
+# Ban schedule (minutes)
+ban:
+  schedule:
+    - 10
+    - 30
+    - 120
+    - -1    # permanent
+
+# Dashboard
+dashboard:
+  port: 5000
+  refresh_seconds: 3
+
+# Audit log
+audit:
+  path: "/var/log/nginx/audit.log"
